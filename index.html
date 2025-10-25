@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mu Interestelar - MMORPG Épico</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chat Mu Interestelar</title>
+  <style>
+    body {
+      background: #0f0c29;
+      color: white;
+      font-family: sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .chat-box {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 300px;
+      background: #1a1a2e;
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(128, 0, 255, 0.5);
+      z-index: 1000;
+    }
+
+    .chat-box h3 {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #a29bfe;
+    }
+
+    .messages {
+      height: 200px;
+      overflow-y: auto;
+      background: #0f0c29;
+      padding: 5px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .input-area {
+      display: flex;
+      gap: 5px;
+      margin-top: 5px;
+    }
+
+    input {
+      flex: 1;
+      padding: 8px;
+      background: #302b63;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+
+    button {
+      background: #6a0dad;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #8a2be2;
+    }
+
+    .username-area {
+      margin-bottom: 10px;
+    }
+
+    .username-area input {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-box">
+    <h3>Mu Interestelar - Chat</h3>
+
+    <div class="username-area">
+      <input type="text" id="usernameInput" placeholder="Seu nome..." />
+    </div>
+
+    <div class="messages" id="messages"></div>
+
+    <div class="input-area">
+      <input type="text" id="messageInput" placeholder="Digite sua mensagem..." />
+      <button id="sendBtn">Enviar</button>
+    </div>
+  </div>
+
+  <script>
+    const messagesDiv = document.getElementById("messages");
+    const input = document.getElementById("messageInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const usernameInput = document.getElementById("usernameInput");
+
+    function loadMessages() {
+      const saved = localStorage.getItem("muChatMessages");
+      if (saved) {
+        const msgs = JSON.parse(saved);
+        msgs.forEach(msg => {
+          const div = document.createElement("div");
+          div.textContent = msg;
+          messagesDiv.appendChild(div);
+        });
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+      }
+    }
+
+    function sendMessage() {
+      const text = input.value.trim();
+      const username = usernameInput.value.trim() || "Anônimo";
+      if (text !== "") {
+        const msg = `${username}: ${text}`;
+        const div = document.createElement("div");
+        div.textContent = msg;
+        messagesDiv.appendChild(div);
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+        const saved = localStorage.getItem("muChatMessages");
+        const msgs = saved ? JSON.parse(saved) : [];
+        msgs.push(msg);
+        localStorage.setItem("muChatMessages", JSON.stringify(msgs));
+
+        input.value = "";
+      }
+    }
+
+    sendBtn.addEventListener("click", sendMessage);
+    input.addEventListener("keypress", function (e) {
+      if (e.key === "Enter") sendMessage();
+    });
+
+    loadMessages();
+  </script>
+</body>
+</html>
+  <canvas id="stars"></canvas>
+  <header>
+    <div class="logo">
+      <span class="logo-text">Mu Interestelar</span>
+    </div>
+    <nav class="navbar">
+      <ul>
+        <li><a href="#home">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#trailer">Trailer</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#eventos">Eventos</a></li>
+        <li><a href="#equipe">Equipe</a></li>
+        <li><a href="#download">Download</a></li>
+      </ul>
+    </nav>
+    <div class="menu-toggle">&#9776;</div>
+  </header>
+
+  <section id="home" class="banner">
+    <div class="banner-content">
+      <h1>Explore o Continente de MU</h1>
+      <p>Prepare-se para batalhas épicas em um universo medieval e futurista!</p>
+      <a href="#download" class="btn">Baixar Agora</a>
+    </div>
+  </section>
+
+  <section id="sobre" class="sobre">
+    <h2>Sobre o Jogo</h2>
+    <p>Mu Interestelar é um clássico MMORPG em 3D, desenvolvido pela Webzen e lançado oficialmente em 2001. Ambientado em um mundo de fantasia medieval chamado Continente de MU, o jogo combina ação, aventura e progressão de personagens em um universo sombrio repleto de monstros, magias e batalhas épicas.</p>
+  </section>
+
+  <section id="trailer" class="trailer">
+    <h2>Trailer Oficial</h2>
+    <div class="video-container">
+      <iframe src="https://www.youtube.com/embed/your_trailer_link" frameborder="0" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <section id="galeria" class="galeria">
+    <h2>Galeria</h2>
+    <div class="slider">
+      <div class="slides">
+        <img src="https://via.placeholder.com/800x400?text=Imagem+1" alt="Imagem 1" />
+        <img src="https://via.placeholder.com/800x400?text=Imagem+2" alt="Imagem 2" />
+        <img src="https://via.placeholder.com/800x400?text=Imagem+3" alt="Imagem 3" />
+      </div>
+    </div>
+  </section>
+
+  <section id="eventos" class="eventos">
+    <h2>Eventos Recentes</h2>
+    <div class="cards">
+      <div class="card"><h3>Torneio Interestelar</h3><p>Participe do torneio e dispute prêmios lendários!</p></div>
+      <div class="card"><h3>Caçada dos Deuses</h3><p>Desafie chefes poderosos e conquiste itens raros.</p></div>
+      <div class="card"><h3>Festival das Estrelas</h3><p>Um evento mágico com recompensas exclusivas!</p></div>
+    </div>
+  </section>
+
+  <section id="equipe" class="equipe">
+    <h2>Equipe</h2>
+    <div class="membros">
+      <div class="membro"><img src="https://via.placeholder.com/150" alt="Dev 1" /><h4>Leonardo</h4><p>Game Designer</p></div>
+      <div class="membro"><img src="https://via.placeholder.com/150" alt="Dev 2" /><h4>Ana</h4><p>Programadora</p></div>
+      <div class="membro"><img src="https://via.placeholder.com/150" alt="Dev 3" /><h4>Rafael</h4><p>Ilustrador</p></div>
+    </div>
+  </section>
+
+  <section id="download" class="download">
+    <h2>Baixe Agora</h2>
+    <a href="#" class="btn">Download do Cliente</a>
+  </section>
+
+  <footer>
+    <p>© 2025 Mu Interestelar. Todos os direitos reservados.</p>
+    <div class="social"><a href="#">Facebook</a> | <a href="#">Instagram</a> | <a href="#">Discord</a></div>
+  </footer>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Teste de Página Rotativa</title>
+  <style>
+    body {
+      background-color: #000;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    .video-container {
+      max-width: 800px;
+      margin: 50px auto;
+    }
+    iframe {
+      width: 100%;
+      height: 450px;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎬 Teste de Vídeos Incorporados</h1>
+  <div class="video-container">
+    <iframe id="youtubePlayer" allowfullscreen></iframe>
+  </div>
+
+  <script>
+    const videoIds = [
+      "M7lc1UVf-VE", // Vídeo oficial de exemplo do YouTube
+      "ysz5S6PUM-U", // Vídeo de demonstração
+      "eRsGyueVLvQ"  // Vídeo de música livre para uso
+    ];
+
+    let currentIndex = 0;
+    const player = document.getElementById("youtubePlayer");
+
+    function loadVideo(id) {
+      player.src = `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1`;
+    }
+
+    function rotateVideo() {
+      currentIndex = (currentIndex + 1) % videoIds.length;
+      loadVideo(videoIds[currentIndex]);
+    }
+
+    // Carrega o primeiro vídeo
+    loadVideo(videoIds[currentIndex]);
+
+    // Troca de vídeo a cada 15 segundos
+    setInterval(rotateVideo, 15000);
+  </script>
+</body>
+</html>
